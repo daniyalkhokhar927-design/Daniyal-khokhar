@@ -1,1 +1,432 @@
 
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio - Student</title>
+
+<!-- CSS (integrated) -->
+
+<style>
+  /* ===== RESET & BASE ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0f0f1a;
+    color: #eaeaea;
+    overflow-x: hidden;
+  }
+
+  /* ===== ANIMATED BACKGROUND ===== */
+  .bg-animation {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #0f0f1a, #1a1a2e, #16213e, #0f3460);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 15, 26, 0.7);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  nav .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+  nav ul li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s;
+  }
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+    transition: width 0.3s;
+  }
+  nav ul li a:hover { color: #fff; }
+  nav ul li a:hover::after { width: 100%; }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7, #ff2e63);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+  .hero p {
+    font-size: 1.2rem;
+    color: #aaa;
+    max-width: 600px;
+    margin-bottom: 30px;
+    animation: fadeUp 1s ease 0.3s forwards;
+    opacity: 0;
+  }
+  .hero .btn {
+    padding: 14px 34px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeUp 1s ease 0.6s forwards;
+    opacity: 0;
+  }
+  .hero .btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTION TITLES ===== */
+  section { padding: 100px 40px; }
+  .section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    position: relative;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 70px; height: 3px;
+    margin: 12px auto 0;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+    border-radius: 3px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 1.8;
+    color: #bbb;
+    font-size: 1.05rem;
+  }
+
+  /* ===== SKILLS ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 25px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .skill-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 30px 15px;
+    text-align: center;
+    transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+    cursor: pointer;
+  }
+  .skill-card:hover {
+    transform: translateY(-10px) rotate(-2deg);
+    box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+    border-color: #00d4ff;
+  }
+  .skill-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .skill-card h3 { font-size: 1rem; color: #fff; }
+
+  /* ===== PROJECTS ===== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .project-card {
+    position: relative;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 30px;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(0,212,255,0.15), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s;
+    opacity: 0;
+  }
+  .project-card:hover::before { opacity: 1; animation: sweep 1.2s; }
+  @keyframes sweep {
+    from { transform: translateX(-100%) rotate(45deg); }
+    to { transform: translateX(100%) rotate(45deg); }
+  }
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(123, 47, 247, 0.25);
+  }
+  .project-card h3 { color: #00d4ff; margin-bottom: 10px; }
+  .project-card p { color: #aaa; font-size: 0.95rem; line-height: 1.6; }
+
+  /* ===== CONTACT ===== */
+  .contact-form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0,212,255,0.3);
+  }
+  .contact-form button {
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .contact-form button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(123, 47, 247, 0.4);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 700px) {
+    nav { padding: 14px 20px; }
+    nav ul { gap: 15px; }
+    .hero h1 { font-size: 2.2rem; }
+    section { padding: 70px 20px; }
+  }
+</style>
+
+</head>
+<body>
+
+<!-- Animated background -->
+
+<div class="bg-animation"></div>
+
+<!-- NAVBAR -->
+
+<nav>
+  <div class="logo">MyPortfolio</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <h1>Hello, I'm <span>Student Developer</span></h1>
+  <p>I build modern websites using HTML, CSS, Python, Java and JavaScript. Welcome to my portfolio!</p>
+  <a href="#projects" class="btn">View My Work</a>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="about-content reveal">
+    <p>
+      I am a passionate student who loves programming and creating interactive web experiences.
+      I have hands-on experience with <strong>HTML, CSS, Python, Java, and JavaScript</strong>.
+      My goal is to keep learning and build useful, beautiful projects that make an impact.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <h2 class="section-title">My Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><span class="icon">🌐</span><h3>HTML5</h3></div>
+    <div class="skill-card reveal"><span class="icon">🎨</span><h3>CSS3</h3></div>
+    <div class="skill-card reveal"><span class="icon">⚡</span><h3>JavaScript</h3></div>
+    <div class="skill-card reveal"><span class="icon">🐍</span><h3>Python</h3></div>
+    <div class="skill-card reveal"><span class="icon">☕</span><h3>Java</h3></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <h2 class="section-title">My Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <h3>Portfolio Website</h3>
+      <p>A responsive personal portfolio built with HTML, CSS and JavaScript with smooth animations.</p>
+    </div>
+    <div class="project-card reveal">
+      <h3>Python Calculator</h3>
+      <p>A command-line calculator made in Python that supports basic and advanced math operations.</p>
+    </div>
+    <div class="project-card reveal">
+      <h3>Java Student Manager</h3>
+      <p>A Java-based app to manage student records with add, search and delete features.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <h2 class="section-title">Contact Me</h2>
+  <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2025 My Portfolio — Made with ❤️ by a Student
+</footer>
+
+<!-- JavaScript (integrated) -->
+
+<script>
+  // Scroll Reveal Animation
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Contact form handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert('Thank you! Your message has been received. (Demo form)');
+    e.target.reset();
+  }
+
+  // Parallax / mouse-move effect on hero title
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    const heroTitle = document.querySelector('.hero h1');
+    if (heroTitle) {
+      heroTitle.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  });
+
+  // Console message (Python/Java backend hint)
+  console.log("%cThis portfolio integrates HTML, CSS, JavaScript.", "color:#00d4ff;font-size:14px;");
+  console.log("Backend can be built with Python (Flask/Django) or Java (Spring Boot).");
+</script>
+
+</body>
+</html>
+```
